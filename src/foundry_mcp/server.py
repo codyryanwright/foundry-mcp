@@ -1,25 +1,17 @@
-"""Step 02: FastMCP server with Pydantic v2 contracts and read-only annotations."""
+"""Step 03: FastMCP server with modular resources and reusable prompts."""
 
 from __future__ import annotations
 
-import json
-
 from fastmcp import FastMCP
 
-from foundry_mcp.catalog import (
-    get_module_spec_data,
-    load_catalog,
-    search_lessons_data,
-)
+from foundry_mcp.catalog import get_module_spec_data, search_lessons_data
 from foundry_mcp.models import ModuleSpec, SearchLessonsResult
+from foundry_mcp.prompts import register_prompts
+from foundry_mcp.resources import register_resources
 
 mcp = FastMCP("foundry-mcp")
-
-
-@mcp.resource("curriculum://courses")
-def list_courses() -> str:
-    """Return the Learn AI-DLC series catalog."""
-    return json.dumps(load_catalog()["series"], indent=2)
+register_resources(mcp)
+register_prompts(mcp)
 
 
 @mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
