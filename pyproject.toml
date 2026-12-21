@@ -9,6 +9,12 @@ dependencies = [
     "pydantic>=2.7.0",
 ]
 
+[project.optional-dependencies]
+otel = [
+    "opentelemetry-api>=1.28.0",
+    "opentelemetry-sdk>=1.28.0",
+]
+
 [project.scripts]
 foundry-mcp = "foundry_mcp.server:main"
 
