@@ -1,48 +1,38 @@
-"""Step 01: Minimal read-only stdio MCP server for Learn AI-DLC."""
+"""Step 02: FastMCP server with Pydantic v2 contracts and read-only annotations."""
 
 from __future__ import annotations
 
 import json
-from pathlib import Path
-from typing import Any
 
 from fastmcp import FastMCP
 
-CATALOG_PATH = Path(__file__).resolve().parents[2] / "data" / "foundry-catalog.json"
+from foundry_mcp.catalog import (
+    get_module_spec_data,
+    load_catalog,
+    search_lessons_data,
+)
+from foundry_mcp.models import ModuleSpec, SearchLessonsResult
 
 mcp = FastMCP("foundry-mcp")
-
-
-def _load_catalog() -> dict[str, Any]:
-    return json.loads(CATALOG_PATH.read_text(encoding="utf-8"))  # type: ignore[no-any-return]
 
 
 @mcp.resource("curriculum://courses")
 def list_courses() -> str:
     """Return the Learn AI-DLC series catalog."""
-    catalog = _load_catalog()
-    return json.dumps(catalog["series"], indent=2)
+    return json.dumps(load_catalog()["series"], indent=2)
 
 
-@mcp.tool()
-def search_lessons(query: str) -> list[dict[str, str]]:
-    """Search lessons across all exported Learn AI-DLC courses."""
-    needle = query.strip().lower()
-    catalog = _load_catalog()
-    hits: list[dict[str, str]] = []
-    for course_id, course_data in catalog["courses"].items():
-        for module in course_data["modules"]:
-            haystack = f"{module['title']} {module['shortTitle']} {module['headline']}".lower()
-            if needle in haystack:
-                hits.append(
-                    {
-                        "course": course_id,
-                        "id": module["id"],
-                        "title": module["title"],
-                        "route": module["route"],
-                    }
-                )
-    return hits
+@mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
+def search_lessons(query: str, course: str | None = None) -> SearchLessonsResult:
+    """Search lessons across exported Learn AI-DLC courses."""
+    total, items = search_lessons_data(query=query, course=course)
+    return SearchLessonsResult(query=query, total=total, limit=10, offset=0, items=items)
+
+
+@mcp.tool(annotations={"readOnlyHint": True, "openWorldHint": False})
+def get_module_spec(course: str, module_id: str) -> ModuleSpec:
+    """Fetch the full curriculum specification for one lesson module."""
+    return get_module_spec_data(course=course, module_id=module_id)
 
 
 def main() -> None:
