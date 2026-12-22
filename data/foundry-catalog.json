@@ -261,7 +261,7 @@
           "route": "/labs/cloud-prod",
           "group": "labs",
           "estimatedMinutes": 5,
-          "headline": "Survive 500 req/s classroom spikes using edge AI Gateways, linked OpenTelemetry trace waterfalls, and managed Postgres pooling.",
+          "headline": "Survive 500 req/s peak catalog traffic spikes using edge AI Gateways, linked OpenTelemetry trace waterfalls, and managed Postgres pooling.",
           "bigPictureQuestion": "What happens at 8:00 AM when 500 requests per second hit your stateless MCP servers all at once?",
           "primerBullets": [
             "AI Gateways (Azure APIM / Google Apigee) enforce per-tool rate limits by reading Mcp-Method and Mcp-Name headers.",
@@ -677,7 +677,7 @@
           "term": "Stateless MRTR (Multi Round-Trip Requests)",
           "category": "RAG & Agents",
           "oneLiner": "Pausing a multi-step tool call to ask a human a question, then resuming later on any server.",
-          "firstPrinciples": "Sometimes a sub-agent discovers missing info (like which grade band to score against). Under SEP-2322 Multi Round-Trip Requests (MRTR), the tool returns resultType: \"input_required\" with inputRequests and an opaque requestState handle, lets the host collect inputResponses, and resumes statelessly on any container.",
+          "firstPrinciples": "Sometimes a sub-agent discovers missing info (like which course filter to score against). Under SEP-2322 Multi Round-Trip Requests (MRTR), the tool returns resultType: \"input_required\" with inputRequests and an opaque requestState handle, lets the host collect inputResponses, and resumes statelessly on any container.",
           "analogy": "Putting a numbered bookmark in a book and handing it back—any clerk can pick up right where you stopped.",
           "relatedModuleId": "context-rag",
           "examples": {
@@ -994,7 +994,7 @@
             "precedence-order",
             "context-rot"
           ],
-          "tier1Brief": "Your root instructions file is read on every prompt across apps/web/, services/api/, and services/billing/. Putting personal tone preferences or contradictory commands inside shared repo rules forces teammates to fight the agent on every branch.",
+          "tier1Brief": "Your root instructions file is read on every prompt across src/foundry_mcp/, tests/, and data/. Putting personal tone preferences or contradictory commands inside shared repo rules forces teammates to fight the agent on every branch.",
           "nextModuleId": "scoped-rules"
         },
         {
@@ -1006,19 +1006,19 @@
           "group": "foundations",
           "estimatedMinutes": 5,
           "headline": "Scope domain guidance to the files that need it—using YAML globs in Copilot/Claude and nested folders in Gemini.",
-          "bigPictureQuestion": "How do you give frontend or SQL guidance without polluting every backend edit?",
+          "bigPictureQuestion": "How do you give FastMCP tool or pytest guidance without polluting every doc edit?",
           "primerBullets": [
             "Scoped rules stay at zero tokens until matching files enter context.",
             "Copilot (applyTo:) and Claude (paths:) match YAML globs, while Gemini walks nested GEMINI.md directories.",
             "Over-broad globs (**/*) defeat scoping completely and turn into always-on bloat."
           ],
-          "howItFits": "Foundation 03 splits domain-specific foundry-mcp guidance out of the root file so SQL migration rules never fire on React checkout edits.",
+          "howItFits": "Foundation 03 splits domain-specific foundry-mcp guidance out of the root file so pytest rules never fire on FastMCP tool edits.",
           "keyTermIds": [
             "scoped-rule",
             "glob-pattern",
             "directory-scoping"
           ],
-          "tier1Brief": "In a monorepo like foundry-mcp, Checkout.tsx needs React accessibility rules while 004_ledger.sql needs idempotent SQL rules. Scoped rules ensure each domain only pays for the instructions relevant to the active file.",
+          "tier1Brief": "In a Python repo like foundry-mcp, search_lessons.py needs Pydantic schema and readOnlyHint rules while test_evals.py needs offline fixture rules. Scoped rules ensure each domain only pays for the instructions relevant to the active file.",
           "nextModuleId": "skills-triggers"
         },
         {
@@ -1036,7 +1036,7 @@
             "Vague descriptions (\"helps with code\") cause false triggers and token spikes.",
             "Test descriptions against both true positives and near-miss negative prompts."
           ],
-          "howItFits": "Lab 04 moves multi-step playbooks (like foundry-mcp SQL migration generation) out of always-on rules into portable .agents/skills/*/SKILL.md bundles.",
+          "howItFits": "Lab 04 moves multi-step playbooks (like scaffolding a new foundry-mcp FastMCP tool) out of always-on rules into portable .agents/skills/*/SKILL.md bundles.",
           "keyTermIds": [
             "progressive-disclosure",
             "skill-manifest",
@@ -1114,7 +1114,7 @@
             "context-isolation",
             "context-rot"
           ],
-          "tier1Brief": "If your main session reads 14 billing logs to find one bug, those thousands of raw log lines stay pinned in your thread for the rest of the conversation. Delegating the scan to a subagent keeps the sawdust outside your workspace.",
+          "tier1Brief": "If your main session reads 14 pytest and Inspector trace logs to find one bug, those thousands of raw log lines stay pinned in your thread for the rest of the conversation. Delegating the scan to a subagent keeps the sawdust outside your workspace.",
           "nextModuleId": "mcp-tool-boundaries"
         },
         {
@@ -1129,7 +1129,7 @@
           "bigPictureQuestion": "When is an MCP server worth the schema token overhead—and when is a plain CLI better?",
           "primerBullets": [
             "MCP tool schemas load into context even when unused—35+ tools can burn 7k+ tokens before Turn 1.",
-            "If git, gh, or tsc already exists in your authenticated shell, an MCP wrapper rarely pays for its token tax.",
+            "If git, gh, or pytest already exists in your authenticated shell, an MCP wrapper rarely pays for its token tax.",
             "Scope required MCP servers per-project with read-only defaults and narrow tool allowlists."
           ],
           "howItFits": "Lab 08 bridges agent harness hygiene with server engineering (cross-linking mcps.learn-aidlc.com for building governed MCP servers when MCP is justified).",
@@ -1260,7 +1260,7 @@
           "analogy": "Building directory signs on each floor: lobby rules apply everywhere, and 4th-floor lab rules apply once you step off the elevator.",
           "relatedModuleId": "scoped-rules",
           "examples": {
-            "agentsBaseline": "Place focused AGENTS.md files inside apps/web/AGENTS.md or services/billing/AGENTS.md.",
+            "agentsBaseline": "Place focused AGENTS.md files inside src/foundry_mcp/tools/AGENTS.md or tests/AGENTS.md.",
             "copilot": "Uses YAML applyTo globs in .github/instructions/ alongside root AGENTS.md.",
             "gemini": "Gemini CLI merges ~/.gemini/GEMINI.md, root GEMINI.md, and nested service GEMINI.md files.",
             "claude": "Supports nested CLAUDE.md files alongside glob-filtered .claude/rules/*.md."
@@ -1270,15 +1270,15 @@
           "id": "glob-pattern",
           "term": "Glob Pattern",
           "category": "Context & Rules",
-          "oneLiner": "File-path wildcard (such as services/billing/**/*.sql) used by Copilot (applyTo:) and Claude (paths:).",
+          "oneLiner": "File-path wildcard (such as tests/**/*.py) used by Copilot (applyTo:) and Claude (paths:).",
           "firstPrinciples": "Glob frontmatter binds a markdown rule file to matching file extensions or directories. Over-broad globs like **/* defeat scoping and silently turn a scoped rule back into an always-on token tax.",
-          "analogy": "A postal route filter that delivers billing notices only to the accounting floor instead of every desk in the building.",
+          "analogy": "A postal route filter that delivers lab safety notices only to the lab floor instead of every desk in the building.",
           "relatedModuleId": "scoped-rules",
           "examples": {
             "agentsBaseline": "Prefer explicit subdirectory placement when targeting portable AGENTS.md tooling.",
-            "copilot": "Frontmatter applyTo: \"apps/web/**/*.{ts,tsx}\" inside .github/instructions/*.instructions.md.",
+            "copilot": "Frontmatter applyTo: \"src/foundry_mcp/tools/**/*.py\" inside .github/instructions/*.instructions.md.",
             "gemini": "Not used in Gemini CLI—Gemini uses nested directory GEMINI.md walks instead of YAML globs.",
-            "claude": "Frontmatter paths: [\"services/billing/**/*.sql\"] inside .claude/rules/*.md."
+            "claude": "Frontmatter paths: [\"tests/**/*.py\"] inside .claude/rules/*.md."
           }
         },
         {
@@ -1391,14 +1391,14 @@
           "term": "Scoped Rule",
           "category": "Context & Rules",
           "oneLiner": "Instruction activated only when matching files or directories enter context.",
-          "firstPrinciples": "Scoped rules stay at zero tokens until the agent actually reads or edits a matching path. This lets a monorepo carry rich SQL, frontend, or Terraform guidance without taxing unrelated edits.",
+          "firstPrinciples": "Scoped rules stay at zero tokens until the agent actually reads or edits a matching path. This lets a repository carry rich FastMCP tool, pytest, or docs guidance without taxing unrelated edits.",
           "analogy": "Hard-hat zone signs: you only put on ear protection when stepping onto the factory floor, not in the lobby.",
           "relatedModuleId": "scoped-rules",
           "examples": {
-            "agentsBaseline": "Nested AGENTS.md inside service directories (e.g., services/billing/AGENTS.md).",
-            "copilot": ".github/instructions/billing.instructions.md with applyTo: \"services/billing/**/*.sql\".",
-            "gemini": "services/billing/GEMINI.md loaded when Gemini CLI operates inside services/billing/.",
-            "claude": ".claude/rules/billing.md with YAML frontmatter paths: [\"services/billing/**/*.sql\"]."
+            "agentsBaseline": "Nested AGENTS.md inside package directories (e.g., src/foundry_mcp/tools/AGENTS.md).",
+            "copilot": ".github/instructions/tests.instructions.md with applyTo: \"tests/**/*.py\".",
+            "gemini": "tests/GEMINI.md loaded when Gemini CLI operates inside tests/.",
+            "claude": ".claude/rules/tests.md with YAML frontmatter paths: [\"tests/**/*.py\"]."
           }
         },
         {
@@ -1451,13 +1451,13 @@
           "term": "Trigger Eval",
           "category": "Skills & Commands",
           "oneLiner": "Testing skill descriptions against true-positive and near-miss negative prompts.",
-          "firstPrinciples": "Skill descriptions are classifiers written in English. A vague description (\"helps with database tasks\") triggers false positives on routine edits; trigger evals verify both recall on intended prompts and precision on near-misses.",
+          "firstPrinciples": "Skill descriptions are classifiers written in English. A vague description (\"helps with MCP tasks\") triggers false positives on routine edits; trigger evals verify both recall on intended prompts and precision on near-misses.",
           "analogy": "Testing a smoke alarm with both real smoke and burnt toast before installing it in every room.",
           "relatedModuleId": "skills-triggers",
           "examples": {
             "agentsBaseline": "Include both clear action verbs and explicit file/domain boundaries in SKILL.md description.",
-            "copilot": "Test Copilot skill activation against billing migration prompts vs. routine TypeScript queries.",
-            "gemini": "Verify Gemini CLI activates .agents/skills/db-migration only on migration tasks.",
+            "copilot": "Test Copilot skill activation against new @mcp.tool prompts vs. routine pytest edits.",
+            "gemini": "Verify Gemini CLI activates .agents/skills/foundry-mcp-tool only on new tool tasks.",
             "claude": "Benchmark Claude skill frontmatter descriptions on positive and negative prompt suites."
           }
         }
