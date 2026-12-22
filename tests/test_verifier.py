@@ -23,6 +23,10 @@ from foundry_mcp.verifier import (
 )
 
 
+def _make_unsolved_server() -> FastMCP:
+    return FastMCP("foundry-mcp-unsolved-test")
+
+
 def _make_solved_server() -> FastMCP:
     server = FastMCP("foundry-mcp-solved-test")
 
@@ -61,15 +65,19 @@ def test_receipt_format_is_deterministic() -> None:
     assert compute_receipt("ch-w1") == "FDRY-CHW1-9DEA765E"
 
 
-def test_baseline_repo_cleanly_fails_unsolved_challenges() -> None:
-    assert not all(r.passed for r in verify_ch01())
-    assert not all(r.passed for r in verify_ch02())
-    assert not all(r.passed for r in verify_ch03(run_pytest=False))
-    assert not all(r.passed for r in verify_ch04())
-    assert not all(r.passed for r in verify_ch_w1())
-    assert not all(r.passed for r in verify_ch_w2())
-    assert not all(r.passed for r in verify_ch_w3(execute_script=False))
-    assert not all(r.passed for r in verify_ch_w4())
+def test_unsolved_fixtures_cleanly_fail(tmp_path: Path) -> None:
+    (tmp_path / "AGENTS.md").write_text("# foundry-mcp\n", encoding="utf-8")
+    assert not all(r.passed for r in verify_ch01(server_factory=_make_unsolved_server))
+    assert not all(r.passed for r in verify_ch02(server_factory=_make_unsolved_server))
+    assert not all(r.passed for r in verify_ch03(repo_root=tmp_path, run_pytest=False))
+    assert not all(r.passed for r in verify_ch04(repo_root=tmp_path))
+    assert not all(r.passed for r in verify_ch_w1(repo_root=tmp_path))
+    assert not all(r.passed for r in verify_ch_w2(repo_root=tmp_path))
+    assert not all(r.passed for r in verify_ch_w3(repo_root=tmp_path, execute_script=False))
+    assert not all(
+        r.passed
+        for r in verify_ch_w4(repo_root=tmp_path, server_factory=_make_unsolved_server)
+    )
 
 
 def test_solved_mcp_challenges_pass_ch01_and_ch02() -> None:
