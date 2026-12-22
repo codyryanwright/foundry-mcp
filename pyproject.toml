@@ -17,6 +17,7 @@ otel = [
 
 [project.scripts]
 foundry-mcp = "foundry_mcp.server:main"
+foundry-verify = "foundry_mcp.verifier:main"
 
 [build-system]
 requires = ["hatchling"]
