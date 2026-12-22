@@ -964,7 +964,7 @@
             "Irrelevant rules cause context rot—burying critical build and safety invariants under noise.",
             "The highest-leverage customization edit is often deleting a stale rule or unused tool."
           ],
-          "howItFits": "Foundation 01 sets the baseline economics for the entire acme-payments monorepo before we layer rules, skills, hooks, or subagents.",
+          "howItFits": "Foundation 01 sets the baseline economics for the entire foundry-mcp repository before we layer rules, skills, hooks, or subagents.",
           "keyTermIds": [
             "context-rot",
             "always-on-rule",
@@ -1012,13 +1012,13 @@
             "Copilot (applyTo:) and Claude (paths:) match YAML globs, while Gemini walks nested GEMINI.md directories.",
             "Over-broad globs (**/*) defeat scoping completely and turn into always-on bloat."
           ],
-          "howItFits": "Foundation 03 splits domain-specific acme-payments guidance out of the root file so SQL migration rules never fire on React checkout edits.",
+          "howItFits": "Foundation 03 splits domain-specific foundry-mcp guidance out of the root file so SQL migration rules never fire on React checkout edits.",
           "keyTermIds": [
             "scoped-rule",
             "glob-pattern",
             "directory-scoping"
           ],
-          "tier1Brief": "In a monorepo like acme-payments, Checkout.tsx needs React accessibility rules while 004_ledger.sql needs idempotent SQL rules. Scoped rules ensure each domain only pays for the instructions relevant to the active file.",
+          "tier1Brief": "In a monorepo like foundry-mcp, Checkout.tsx needs React accessibility rules while 004_ledger.sql needs idempotent SQL rules. Scoped rules ensure each domain only pays for the instructions relevant to the active file.",
           "nextModuleId": "skills-triggers"
         },
         {
@@ -1036,7 +1036,7 @@
             "Vague descriptions (\"helps with code\") cause false triggers and token spikes.",
             "Test descriptions against both true positives and near-miss negative prompts."
           ],
-          "howItFits": "Lab 04 moves multi-step playbooks (like acme-payments SQL migration generation) out of always-on rules into portable .agents/skills/*/SKILL.md bundles.",
+          "howItFits": "Lab 04 moves multi-step playbooks (like foundry-mcp SQL migration generation) out of always-on rules into portable .agents/skills/*/SKILL.md bundles.",
           "keyTermIds": [
             "progressive-disclosure",
             "skill-manifest",
@@ -1156,7 +1156,7 @@
             "Watch for hidden prompt-injection vectors, hardcoded credentials, and over-broad globs.",
             "Automate basic size, glob, and secret checks in CI harness linting."
           ],
-          "howItFits": "Capstone 09 brings Foundations and Labs together in a realistic 5-hunk acme-payments customization PR review.",
+          "howItFits": "Capstone 09 brings Foundations and Labs together in a realistic 5-hunk foundry-mcp customization PR review.",
           "keyTermIds": [
             "harness-engineering",
             "prompt-injection",
@@ -1173,14 +1173,14 @@
           "route": "/labs/production-harness",
           "group": "capstone",
           "estimatedMinutes": 6,
-          "headline": "Assemble a lean, portable acme-payments harness under strict token and security budgets—nothing extra.",
+          "headline": "Assemble a lean, portable foundry-mcp harness under strict token and security budgets—nothing extra.",
           "bigPictureQuestion": "Given a real team workflow, what is the smallest set of primitives that actually works?",
           "primerBullets": [
             "Start from AGENTS.md + minimal tool-native bindings.",
             "Pair probabilistic skills with deterministic hooks for high-stakes actions.",
             "Measure total idle tokens and security posture before rolling out to the team."
           ],
-          "howItFits": "Capstone 10 synthesizes the entire course: configure minimal, verified harnesses for three real acme-payments workflows.",
+          "howItFits": "Capstone 10 synthesizes the entire course: configure minimal, verified harnesses for three real foundry-mcp workflows.",
           "keyTermIds": [
             "harness-engineering",
             "progressive-disclosure",
